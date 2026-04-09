@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grizzly MEP — Use Case Session Briefing</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --brand:   #515FFC;
+  --green:   #059669;
+  --red:     #DC2626;
+  --amber:   #D97706;
+  --purple:  #7C3AED;
+  --teal:    #0D9488;
+  --text-1:  #111111;
+  --text-2:  #555555;
+  --text-3:  #999999;
+  --border:  #E5E5E5;
+  --bg-alt:  #F7F7F6;
+  --nav-h:   48px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--text-1);
+  background: #fff;
+}
+
+/* ── NAV ── */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  padding: 0 32px;
+  gap: 0;
+}
+.nav-logo { display: flex; align-items: center; gap: 7px; margin-right: 28px; flex-shrink: 0; text-decoration: none; }
+.nav-logo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--brand); }
+.nav-logo-text { font-size: 13px; font-weight: 700; color: var(--text-1); letter-spacing: -0.01em; }
+.nav-divider { width: 1px; height: 20px; background: var(--border); margin: 0 20px; flex-shrink: 0; }
+.nav-links { display: flex; align-items: center; gap: 0; flex: 1; overflow-x: auto; }
+.nav-link { font-size: 13px; font-weight: 500; color: var(--text-2); text-decoration: none; padding: 0 14px; height: var(--nav-h); display: flex; align-items: center; border-bottom: 2px solid transparent; white-space: nowrap; transition: color 0.1s, border-color 0.1s; }
+.nav-link:hover { color: var(--text-1); }
+.nav-link.active { color: var(--text-1); border-bottom-color: var(--brand); font-weight: 600; }
+.nav-internal { margin-left: auto; flex-shrink: 0; background: var(--text-1); color: #fff; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 12px; border-radius: 3px; }
+
+/* ── LAYOUT ── */
+.content-wrap { max-width: 900px; margin: 0 auto; padding: 0 40px; }
+.section { padding: 72px 0 80px; border-bottom: 1px solid var(--border); }
+.section.alt { background: var(--bg-alt); }
+.section.dark { background: var(--text-1); color: #fff; }
+
+/* ── TYPOGRAPHY ── */
+.section-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); margin-bottom: 16px; font-family: 'Courier New', monospace; }
+.section.dark .section-eyebrow { color: #6EE7B7; }
+.section-headline { font-size: 48px; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; color: var(--text-1); margin-bottom: 12px; }
+.section.dark .section-headline { color: #fff; }
+.section-sub { font-size: 16px; color: var(--text-2); margin-bottom: 40px; max-width: 640px; }
+.section.dark .section-sub { color: rgba(255,255,255,0.55); }
+
+/* ── HERO ── */
+.hero { padding: 56px 0 64px; border-bottom: 1px solid var(--border); }
+.hero-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-3); font-family: 'Courier New', monospace; margin-bottom: 20px; }
+.hero-headline { font-size: 56px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.08; color: var(--text-1); margin-bottom: 14px; }
+.hero-sub { font-size: 18px; color: var(--text-2); max-width: 560px; }
+
+/* ── INFO CARDS ── */
+.info-card { border: 1px solid var(--border); border-radius: 6px; padding: 24px 28px; margin-bottom: 12px; background: #fff; }
+.info-card-label { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--teal); font-family: 'Courier New', monospace; margin-bottom: 12px; }
+.info-card-label.red { color: var(--red); }
+.info-card-label.amber { color: var(--amber); }
+.info-card-label.brand { color: var(--brand); }
+.info-card-label.green { color: var(--green); }
+.info-card p { font-size: 15px; color: var(--text-1); margin-bottom: 10px; }
+.info-card p:last-child { margin-bottom: 0; }
+.info-card p em { font-style: italic; color: var(--green); }
+
+/* ── HOOK / WATCH-OUT BLOCKS ── */
+.hook-block { border: 1px solid var(--border); border-radius: 6px; padding: 18px 22px; margin-bottom: 8px; font-size: 14px; line-height: 1.65; background: #fff; }
+.hook-block .hook-label { font-weight: 800; color: var(--text-1); }
+.hook-block.warn { border-left: 3px solid var(--amber); }
+.hook-block.warn .hook-label { color: var(--amber); }
+.hook-block.danger { border-left: 3px solid var(--red); }
+.hook-block.danger .hook-label { color: var(--red); }
+.hook-block.good { border-left: 3px solid var(--green); }
+.hook-block.good .hook-label { color: var(--green); }
+.hook-block.info { border-left: 3px solid var(--brand); }
+.hook-block.info .hook-label { color: var(--brand); }
+
+/* ── ACCORDION ── */
+.accordion { border: 1px solid var(--border); border-radius: 6px; margin-bottom: 8px; overflow: hidden; }
+.accordion-trigger { display: flex; align-items: center; gap: 12px; padding: 14px 20px; cursor: pointer; background: #fff; border: none; width: 100%; text-align: left; font-size: 14px; font-weight: 600; color: var(--text-1); transition: background 0.1s; }
+.accordion-trigger:hover { background: var(--bg-alt); }
+.accordion-arrow { font-size: 10px; color: var(--text-3); transition: transform 0.15s; flex-shrink: 0; }
+.accordion-arrow.open { transform: rotate(90deg); }
+.acc-type { font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 2px 8px; border-radius: 3px; flex-shrink: 0; font-family: 'Courier New', monospace; }
+.acc-type.ask      { background: #ECFDF5; color: var(--green); }
+.acc-type.show     { background: #EEF2FF; color: var(--brand); }
+.acc-type.deep     { background: #F5F3FF; color: var(--purple); }
+.acc-type.critical { background: #FEF2F2; color: var(--red); }
+.acc-type.docs     { background: #F3F4F6; color: #374151; }
+.acc-type.eng      { background: #EEF2FF; color: var(--brand); }
+.acc-type.com      { background: #FFFBEB; color: var(--amber); }
+.accordion-body { padding: 20px 24px; border-top: 1px solid var(--border); background: #fff; display: none; font-size: 14px; color: var(--text-2); line-height: 1.7; }
+.accordion-body.open { display: block; }
+.accordion-body p { margin-bottom: 10px; }
+.accordion-body p:last-child { margin-bottom: 0; }
+.accordion-body strong { color: var(--text-1); font-weight: 600; }
+
+/* ── PEOPLE GRID ── */
+.people-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.person-card { border: 1px solid var(--border); border-radius: 6px; padding: 20px; background: #fff; }
+.person-name { font-size: 15px; font-weight: 700; color: var(--text-1); margin-bottom: 3px; }
+.person-role { font-size: 12px; color: var(--teal); margin-bottom: 12px; font-weight: 500; }
+.person-role.red { color: var(--red); }
+.person-role.amber { color: var(--amber); }
+.person-role.brand { color: var(--brand); }
+.person-body { font-size: 13px; color: var(--text-2); line-height: 1.6; }
+
+/* ── STAT STRIP ── */
+.stat-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; margin-bottom: 12px; }
+.stat-cell { padding: 20px 18px; border-right: 1px solid var(--border); text-align: center; }
+.stat-cell:last-child { border-right: none; }
+.stat-num { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; color: var(--text-1); font-family: 'Courier New', monospace; margin-bottom: 4px; }
+.stat-num.green { color: var(--green); }
+.stat-num.amber { color: var(--amber); }
+.stat-num.brand { color: var(--brand); }
+.stat-lbl { font-size: 11px; color: var(--text-2); font-weight: 500; }
+
+/* ── OPPORTUNITY CARDS ── */
+.opp-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+.opp-card { border: 1px solid var(--border); border-radius: 6px; padding: 24px 28px; background: #fff; }
+.opp-card-num { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brand); font-family: 'Courier New', monospace; margin-bottom: 8px; }
+.opp-card-title { font-size: 16px; font-weight: 700; color: var(--text-1); margin-bottom: 8px; }
+.opp-card-body { font-size: 14px; color: var(--text-2); line-height: 1.6; }
+.opp-card-body strong { color: var(--text-1); }
+
+/* ── TIMELINE ── */
+.timeline { border: 1px solid var(--border); border-radius: 6px; overflow: hidden; margin-bottom: 16px; }
+.timeline-row { display: flex; align-items: stretch; border-bottom: 1px solid var(--border); }
+.timeline-row:last-child { border-bottom: none; }
+.timeline-date { width: 120px; flex-shrink: 0; padding: 14px 18px; font-size: 12px; font-weight: 700; color: var(--text-3); font-family: 'Courier New', monospace; background: var(--bg-alt); border-right: 1px solid var(--border); }
+.timeline-event { flex: 1; padding: 14px 18px; font-size: 14px; color: var(--text-2); line-height: 1.6; }
+.timeline-event strong { color: var(--text-1); font-weight: 600; }
+.timeline-event .tag { display: inline-block; font-size: 9px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 8px; border-radius: 3px; font-family: 'Courier New', monospace; margin-left: 6px; }
+.tag.green { background: #ECFDF5; color: var(--green); }
+.tag.red { background: #FEF2F2; color: var(--red); }
+.tag.amber { background: #FFFBEB; color: var(--amber); }
+.tag.brand { background: #EEF2FF; color: var(--brand); }
+
+/* ── BLOCKQUOTE ── */
+blockquote { border-left: 3px solid var(--brand); padding: 12px 20px; margin: 16px 0; background: #FAFAFA; font-size: 14px; color: var(--text-2); font-style: italic; border-radius: 0 6px 6px 0; }
+blockquote cite { display: block; margin-top: 8px; font-size: 12px; font-style: normal; color: var(--text-3); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 700px) {
+  .hero-headline { font-size: 36px; }
+  .section-headline { font-size: 32px; }
+  .people-grid { grid-template-columns: 1fr; }
+  .opp-grid { grid-template-columns: 1fr; }
+  .stat-strip { grid-template-columns: repeat(2, 1fr); }
+  .timeline-date { width: 90px; font-size: 11px; padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <a class="nav-logo" href="#">
+    <span class="nav-logo-dot"></span>
+    <span class="nav-logo-text">Conquer AI</span>
+  </a>
+  <span class="nav-divider"></span>
+  <div class="nav-links">
+    <a class="nav-link" href="#overview">Overview</a>
+    <a class="nav-link" href="#history">Relationship History</a>
+    <a class="nav-link" href="#contacts">Key Contacts</a>
+    <a class="nav-link" href="#opportunities">Opportunity Areas</a>
+    <a class="nav-link" href="#approach">Our Approach</a>
+    <a class="nav-link" href="#risks">Risks & Watch Points</a>
+  </div>
+  <span class="nav-internal">Internal</span>
+</nav>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <div class="content-wrap">
+    <div class="hero-eyebrow">Grizzly MEP · Use Case Session Briefing</div>
+    <h1 class="hero-headline">PE-backed MEP roll-up.<br>Growing fast. Integrating<br>faster.</h1>
+    <p class="hero-sub">Use Case Session with Hemal Mehta — exploring AI-driven integration and operational efficiency across a rapidly growing portfolio of commercial MEP contractors.</p>
+  </div>
+</div>
+
+<!-- ══ SECTION: OVERVIEW ══ -->
+<div id="overview" class="section">
+<div class="content-wrap">
+
+  <div class="section-eyebrow">Company Overview</div>
+  <h2 class="section-headline">A $500B market.<br>One platform consolidating it.</h2>
+  <p class="section-sub">Grizzly MEP is a commercial MEP services platform backed by Garnett Station Partners. Launched May 2025, they're acquiring and integrating regional contractors at pace across the US East Coast.</p>
+
+  <div class="stat-strip">
+    <div class="stat-cell">
+      <div class="stat-num brand">MEP</div>
+      <div class="stat-lbl">Mechanical · Electrical · Plumbing</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num">$500B</div>
+      <div class="stat-lbl">US commercial MEP market</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num">3+</div>
+      <div class="stat-lbl">Acquisitions in &lt;12 months</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-num green">$3.5B+</div>
+      <div class="stat-lbl">Garnett Station Partners AUM</div>
+    </div>
+  </div>
+
+  <div class="info-card">
+    <div class="info-card-label">The Business Model</div>
+    <p>Grizzly MEP acquires and partners with best-in-class regional MEP service providers, then provides <strong>capital, technology, back-office support, and commercial partnerships</strong> to accelerate growth. They're building a national network from independent regional players — classic PE roll-up model in a fragmented, high-demand market.</p>
+  </div>
+
+  <div class="info-card">
+    <div class="info-card-label green">Portfolio Companies</div>
+    <p><strong>Stiles Heating & Cooling</strong> — Georgia / South Carolina</p>
+    <p><strong>Excel Mechanical Contractors</strong> — Baltimore, Mid-Atlantic</p>
+    <p><strong>Vermont Mechanical Incorporated</strong> — New England</p>
+  </div>
+
+  <div class="info-card">
+    <div class="info-card-label brand">Leadership</div>
+    <p><strong>John Adams</strong> — CEO, Grizzly MEP. Previously introduced to Conquer AI by Kelly Romano.</p>
+    <p><strong>Peter Morgan</strong> — SVP of M&A. Driving the acquisition pipeline.</p>
+    <p>Headquartered in <strong>Atlanta, GA</strong> with corporate offices at <strong>450 Park Avenue, New York</strong>.</p>
+  </div>
+
+  <div class="hook-block good">
+    <span class="hook-label">Strategic hook — Speed of integration: </span>PE-backed roll-ups are under intense pressure to integrate acquisitions fast and demonstrate value to the board. Traditional consulting timelines and legacy ERP implementations don't work at this pace. Conquer's rapid delivery model is a natural fit.
+  </div>
+
+  <div class="hook-block info">
+    <span class="hook-label">Market context: </span>The commercial MEP sector is benefiting from rising demand for sustainable and energy-efficient building solutions, federal infrastructure investment, and a generational wave of founder retirements creating acquisition opportunities. Grizzly MEP is riding all three trends.
+  </div>
+
+</div>
+</div>
+
+<!-- ══ SECTION: RELATIONSHIP HISTORY ══ -->
+<div id="history" class="section alt">
+<div class="content-wrap">
+
+  <div class="section-eyebrow">Relationship History</div>
+  <h2 class="section-headline">The door closed at GSP.<br>It reopened at Grizzly.</h2>
+  <p class="section-sub">The relationship started through Garnett Station Partners' central ops team. They passed in February 2026 — but now the portfolio company itself has come back to the table directly.</p>
+
+  <div class="timeline">
+    <div class="timeline-row">
+      <div class="timeline-date">Nov 2025</div>
+      <div class="timeline-event"><strong>Kelly Romano</strong> (BlueRipple Capital) introduces Conquer AI to <strong>Jordan Garay</strong> (Partner, Garnett Station Partners). Kelly works with Jordan on Grizzly MEP and had previously introduced Conquer to John Adams (Grizzly MEP CEO).<span class="tag green">Intro</span></div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-date">Jan 2026</div>
+      <div class="timeline-event"><strong>Jordan loops in GSP ops team</strong> — Austin Hemken, Loften Deprez, Chris Kozina. David Carter responds, loops in Bolaji & Tom. A <strong>30-minute intro session</strong> is held with GSP.<span class="tag brand">Meeting</span></div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-date">Feb 2026</div>
+      <div class="timeline-event"><strong>Luke follows up</strong> proposing whiteboarding session with David onsite in NYC. <strong>Loften Deprez declines:</strong> "We're all set with internal resources... will reach out if any good opportunities come up." Luke parks the conversation, notes Q3/Q4 reconnect.<span class="tag red">Closed</span></div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-date">Mar 2026</div>
+      <div class="timeline-event"><strong>Nauris books Use Case Session</strong> directly with <strong>Hemal Mehta at Grizzly MEP</strong> — the opportunity re-enters through the portfolio company, bypassing GSP central ops entirely.<span class="tag green">Reopened</span></div>
+    </div>
+    <div class="timeline-row">
+      <div class="timeline-date">9 Apr 2026</div>
+      <div class="timeline-event"><strong>Use Case Session — tonight.</strong> 7:00–8:00 PM BST. Google Meet.<span class="tag brand">Today</span></div>
+    </div>
+  </div>
+
+  <div class="hook-block good">
+    <span class="hook-label">Key insight — Portfolio-level pull: </span>GSP's central ops team passed, but Grizzly MEP has come back independently. This means the need is real at the company level — Hemal is evaluating on his own terms. Position around Grizzly MEP's specific pain, not a portfolio-wide GSP play.
+  </div>
+
+  <div class="hook-block warn">
+    <span class="hook-label">Watch out — GSP awareness: </span>Be aware that GSP ops may not know this conversation is happening, or they may have actively referred it down. Either way, don't name-drop GSP or the earlier rejection. Let Hemal lead the conversation on his own terms.
+  </div>
+
+</div>
+</div>
+
+<!-- ══ SECTION: KEY CONTACTS ══ -->
+<div id="contacts" class="section">
+<div class="content-wrap">
+
+  <div class="section-eyebrow">Key Contacts</div>
+  <h2 class="section-headline">Who we're<br>meeting tonight.</h2>
+  <p class="section-sub">One external contact on the call — plus the broader relationship map behind the scenes.</p>
+
+  <div class="people-grid" style="margin-bottom:16px;">
+    <div class="person-card">
+      <div class="person-name">Hemal Mehta</div>
+      <div class="person-role">Grizzly MEP · Role TBC</div>
+      <div class="person-body">Primary contact for tonight's session. First appeared in Intel on <strong>23 Feb 2026</strong>. Possible prior connection to <strong>DwyerOmega</strong> (HVAC/mechanical services, Atlanta area) — may have moved to Grizzly MEP or there's an acquisition link. Worth confirming on the call.</div>
+    </div>
+    <div class="person-card">
+      <div class="person-name">John Adams</div>
+      <div class="person-role brand">CEO, Grizzly MEP</div>
+      <div class="person-body">Previously introduced to Conquer AI by Kelly Romano. He's leading the platform buildout and likely the ultimate decision-maker for any engagement.</div>
+    </div>
+    <div class="person-card">
+      <div class="person-name">Kelly Romano</div>
+      <div class="person-role amber">Founder & CEO, BlueRipple Capital · Introducer</div>
+      <div class="person-body">The original connector. Kelly works with GSP on Grizzly MEP and introduced Conquer to both Jordan Garay (GSP Partner) and John Adams. She's an advisor-style relationship — not on tonight's call but the reason we're here.</div>
+    </div>
+  </div>
+
+  <div class="accordion" style="margin-top:16px;">
+    <button class="accordion-trigger" onclick="toggleAcc(this)">
+      <span class="accordion-arrow">▶</span>
+      <span class="acc-type deep">DEEP</span>
+      Garnett Station Partners — key contacts from earlier engagement
+    </button>
+    <div class="accordion-body">
+      <p><strong>Jordan Garay</strong> — Partner, GSP. Original contact. jordan@garnettstation.com · 646.245.2424</p>
+      <p><strong>Loften Deprez</strong> — Ops. Declined to proceed in Feb 2026. deprez.ops@garnettstation.com · (919) 636-0021</p>
+      <p><strong>Austin Hemken</strong> — Ops. hemken.ops@garnettstation.com</p>
+      <p><strong>Chris Kozina</strong> — Ops. kozina.ops@garnettstation.com</p>
+      <p><strong>Hannah Simonson</strong> — Scheduling. simonson@garnettstation.com</p>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="accordion-trigger" onclick="toggleAcc(this)">
+      <span class="accordion-arrow">▶</span>
+      <span class="acc-type docs">TEAM</span>
+      Conquer AI team on tonight's call
+    </button>
+    <div class="accordion-body">
+      <p><strong>Bolaji Olatoye</strong> — Head of AI · Accepted</p>
+      <p><strong>Nauris Loginss</strong> — Organiser · Accepted</p>
+      <p><strong>Luke Morrisen</strong> — AI Solutions Lead · Accepted</p>
+      <p><strong>Thomas Buckley</strong> — CTO · Accepted</p>
+      <p><strong>David Carter</strong> — CCO · Declined</p>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ══ SECTION: OPPORTUNITY AREAS ══ -->
+<div id="opportunities" class="section alt">
+<div class="content-wrap">
+
+  <div class="section-eyebrow">Opportunity Areas</div>
+  <h2 class="section-headline">Six pain points.<br>Every one an entry.</h2>
+  <p class="section-sub">As a PE-backed roll-up less than a year old with 3+ acquisitions, Grizzly MEP is almost certainly facing these challenges. Tonight's session should validate which are highest priority.</p>
+
+  <div class="opp-grid">
+    <div class="opp-card">
+      <div class="opp-card-num">Pain Point 01 — Likely Highest Priority</div>
+      <div class="opp-card-title">Systems Integration</div>
+      <div class="opp-card-body">Each acquired company likely runs different <strong>ERPs, scheduling tools, CRMs, and field service platforms</strong>. Unifying these is painful, expensive, and slow with traditional consultancies. AI-driven data mapping, migration, and process harmonisation could compress this from months to weeks.</div>
+    </div>
+    <div class="opp-card">
+      <div class="opp-card-num">Pain Point 02</div>
+      <div class="opp-card-title">Data & Visibility</div>
+      <div class="opp-card-body">Leadership almost certainly <strong>lacks a unified view across portfolio companies</strong>. Reporting is probably fragmented, manual, and delayed. An AI-powered intelligence layer that aggregates, normalises, and surfaces insights across entities would give the board the visibility they need.</div>
+    </div>
+    <div class="opp-card">
+      <div class="opp-card-num">Pain Point 03</div>
+      <div class="opp-card-title">Back-Office Scaling</div>
+      <div class="opp-card-body"><strong>Finance, HR, payroll, compliance</strong> across a growing portfolio. Manual processes that worked for one regional contractor break at scale. Grizzly's own value proposition is providing back-office support — but building that infrastructure quickly is the challenge.</div>
+    </div>
+    <div class="opp-card">
+      <div class="opp-card-num">Pain Point 04</div>
+      <div class="opp-card-title">Operational Consistency</div>
+      <div class="opp-card-body">Standardising <strong>service delivery, quality, and reporting</strong> across geographically dispersed regional companies. Each acquired contractor has its own culture, processes, and standards. Rapid harmonisation without disrupting existing operations is a balancing act.</div>
+    </div>
+    <div class="opp-card">
+      <div class="opp-card-num">Pain Point 05</div>
+      <div class="opp-card-title">Talent Retention</div>
+      <div class="opp-card-body">Keeping <strong>regional leadership and skilled trades workers</strong> engaged through the acquisition transition. The people who built these companies need to feel the partnership is additive, not extractive. Technology that removes friction (rather than adding complexity) is key.</div>
+    </div>
+    <div class="opp-card">
+      <div class="opp-card-num">Pain Point 06</div>
+      <div class="opp-card-title">Speed of Integration</div>
+      <div class="opp-card-body">PE-backed platforms are under <strong>board-level pressure to integrate fast and show value</strong>. Traditional consulting timelines don't work. They need partners who can deliver meaningful outcomes in weeks, not quarters. This is Conquer's core differentiator.</div>
+    </div>
+  </div>
+
+  <div class="hook-block good">
+    <span class="hook-label">Strategic hook — Conquer's speed: </span>The fundamental tension for any roll-up is "integrate fast without breaking things." Conquer's ability to deliver AI-driven solutions at 10–20x the speed of traditional consultancies directly addresses the PE timeline pressure that Grizzly MEP operates under.
+  </div>
+
+</div>
+</div>
+
+<!-- ══ SECTION: OUR APPROACH ══ -->
+<div id="approach" class="section">
+<div class="content-wrap">
+
+  <div class="section-eyebrow">Discovery Questions</div>
+  <h2 class="section-headline">What to ask.<br>What to listen for.</h2>
+  <p class="section-sub">Tonight is a Use Case Session — lead with curiosity, not a pitch. These questions are designed to surface the real pain and identify a fast-path pilot.</p>
+
+  <div class="accordion">
+    <button class="accordion-trigger" onclick="toggleAcc(this)">
+      <span class="accordion-arrow">▶</span>
+      <span class="acc-type ask">ASK</span>
+      What does your current technology stack look like across the acquired companies?
+    </button>
+    <div class="accordion-body">
+      <p><strong>What you're listening for:</strong> Are they all on different ERPs? Is there a target state or is it still being decided? How much manual work is being done to bridge systems?</p>
+      <p><strong>Why it matters:</strong> This reveals the integration maturity and whether there's a defined tech strategy or if they're still figuring it out. If the latter, Conquer can help shape the vision.</p>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="accordion-trigger" onclick="toggleAcc(this)">
+      <span class="accordion-arrow">▶</span>
+      <span class="acc-type ask">ASK</span>
+      Where are you feeling the most friction in day-to-day operations since the acquisitions?
+    </button>
+    <div class="accordion-body">
+      <p><strong>What you're listening for:</strong> Specific processes or workflows that are breaking. Anything described as "manual," "painful," or "taking too long" is a potential pilot.</p>
+      <p><strong>Why it matters:</strong> This is the most open-ended question and often surfaces the real pain that the formal agenda might not cover.</p>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="accordion-trigger" onclick="toggleAcc(this)">
+      <span class="accordion-arrow">▶</span>
+      <span class="acc-type ask">ASK</span>
+      What does the reporting and visibility picture look like for leadership today?
+    </button>
+    <div class="accordion-body">
+      <p><strong>What you're listening for:</strong> Are they stitching together spreadsheets from multiple companies? How long does it take to get a consolidated view? Can they compare performance across portfolio companies?</p>
+      <p><strong>Why it matters:</strong> A unified intelligence layer is one of the highest-value, fastest-to-deliver use cases for a roll-up platform.</p>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="accordion-trigger" onclick="toggleAcc(this)">
+      <span class="accordion-arrow">▶</span>
+      <span class="acc-type ask">ASK</span>
+      What's the timeline pressure from the board on integration milestones?
+    </button>
+    <div class="accordion-body">
+      <p><strong>What you're listening for:</strong> Specific deadlines, board reporting cadences, upcoming milestones. Any mention of "by end of year" or "next board meeting" creates urgency.</p>
+      <p><strong>Why it matters:</strong> Understanding the PE timeline pressure tells you how quickly they need results — and whether Conquer's speed advantage is a differentiator or a necessity.</p>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="accordion-trigger" onclick="toggleAcc(this)">
+      <span class="accordion-arrow">▶</span>
+      <span class="acc-type ask">ASK</span>
+      How are you currently handling back-office functions across multiple entities?
+    </button>
+    <div class="accordion-body">
+      <p><strong>What you're listening for:</strong> Shared services centre? Still decentralised? Any specific pain around finance consolidation, HR, or compliance?</p>
+      <p><strong>Why it matters:</strong> Grizzly MEP's own pitch to acquired companies includes "back-office support" — understanding where they are in building that capability reveals whether they need help building it, not just using it.</p>
+    </div>
+  </div>
+
+  <div class="accordion">
+    <button class="accordion-trigger" onclick="toggleAcc(this)">
+      <span class="accordion-arrow">▶</span>
+      <span class="acc-type ask">ASK</span>
+      Are there specific workflows or processes you've identified as priorities for standardisation?
+    </button>
+    <div class="accordion-body">
+      <p><strong>What you're listening for:</strong> Named processes, specific job types, or customer-facing workflows. Anything concrete that can be scoped as a pilot.</p>
+      <p><strong>Why it matters:</strong> This is the "give me something I can build" question. If Hemal names a specific workflow, that becomes the entry point for a proposal.</p>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ══ SECTION: RISKS & WATCH POINTS ══ -->
+<div id="risks" class="section alt">
+<div class="content-wrap">
+
+  <div class="section-eyebrow">Risks & Watch Points</div>
+  <h2 class="section-headline">Handle with care.</h2>
+  <p class="section-sub">Things to be aware of going into tonight's session — and how to navigate them.</p>
+
+  <div class="hook-block warn">
+    <span class="hook-label">Watch out — GSP history: </span>GSP's central ops team passed on Conquer in February 2026, citing internal resources. Don't reference this unless Hemal brings it up. This conversation is happening at the portfolio company level — treat it as a fresh relationship.
+  </div>
+
+  <div class="hook-block warn">
+    <span class="hook-label">Watch out — Role clarity: </span>We don't yet know Hemal Mehta's exact role or decision-making authority at Grizzly MEP. Early in the call, understand his position, who else is involved in technology decisions, and whether John Adams (CEO) is aware of this conversation.
+  </div>
+
+  <div class="hook-block danger">
+    <span class="hook-label">Don't pitch — discover: </span>This is labelled a "Use Case Session." Hemal expects to explore specific use cases, not receive a capabilities deck. Come with questions and frameworks, not slides. Let him describe the problems, then show how you'd approach them.
+  </div>
+
+  <div class="hook-block good">
+    <span class="hook-label">Why this is a strategic account: </span>A successful engagement with Grizzly MEP opens the door back into Garnett Station Partners' broader portfolio. GSP has $3.5B+ AUM across multiple companies. If we deliver results at the portfolio company level, it's the strongest possible proof point to reopen the GSP conversation — this time with a case study, not a pitch.
+  </div>
+
+  <div class="hook-block info">
+    <span class="hook-label">No transcript from intro call: </span>There is no recorded meeting or summary from the original GSP intro session in Intel. Ask Nauris or Tom if they have notes from that call — any context on what was discussed would be valuable before tonight.
+  </div>
+
+</div>
+</div>
+
+<!-- ══ SECTION: MEETING DETAILS ══ -->
+<div class="section dark">
+<div class="content-wrap" style="text-align:center;">
+
+  <div class="section-eyebrow">Tonight's Meeting</div>
+  <h2 class="section-headline" style="margin-bottom:24px;">Grizzlymep × Conquer AI<br>Use Case Session</h2>
+
+  <div class="stat-strip" style="border-color:rgba(255,255,255,0.15);">
+    <div class="stat-cell" style="border-color:rgba(255,255,255,0.15);">
+      <div class="stat-num" style="color:#6EE7B7;">7 PM</div>
+      <div class="stat-lbl" style="color:rgba(255,255,255,0.5);">BST · 9 April 2026</div>
+    </div>
+    <div class="stat-cell" style="border-color:rgba(255,255,255,0.15);">
+      <div class="stat-num" style="color:#6EE7B7;">1 hr</div>
+      <div class="stat-lbl" style="color:rgba(255,255,255,0.5);">Duration</div>
+    </div>
+    <div class="stat-cell" style="border-color:rgba(255,255,255,0.15);">
+      <div class="stat-num" style="color:#6EE7B7;">5</div>
+      <div class="stat-lbl" style="color:rgba(255,255,255,0.5);">Conquer attendees</div>
+    </div>
+    <div class="stat-cell" style="border-color:rgba(255,255,255,0.15);">
+      <div class="stat-num" style="color:#6EE7B7;">1</div>
+      <div class="stat-lbl" style="color:rgba(255,255,255,0.5);">External (Hemal Mehta)</div>
+    </div>
+  </div>
+
+  <p style="margin-top:24px;"><a href="https://meet.google.com/jsv-wcut-ted" style="display:inline-block; padding:14px 36px; background:#fff; color:var(--text-1); border-radius:999px; font-size:15px; font-weight:700; text-decoration:none; letter-spacing:-0.01em;">Join Google Meet →</a></p>
+
+</div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<div style="padding:40px 0; text-align:center; font-size:12px; color:var(--text-3); border-top:1px solid var(--border);">
+  <div class="content-wrap">
+    Conquer AI · Grizzly MEP Use Case Session Briefing · April 2026 · Internal use only
+  </div>
+</div>
+
+<script>
+function toggleAcc(btn) {
+  const body = btn.nextElementSibling;
+  const arrow = btn.querySelector('.accordion-arrow');
+  const isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  arrow.classList.toggle('open', !isOpen);
+}
+
+// Nav active state on scroll
+const sections = document.querySelectorAll('[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 80) current = s.id;
+  });
+  navLinks.forEach(l => {
+    l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+  });
+}, { passive: true });
+</script>
+</body>
+</html>
